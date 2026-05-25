@@ -1,1 +1,298 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Pecuária - Início Seguro</title>
+    <style>
+        :root {
+            --primary-brown: #5d4037;
+            --light-brown: #8d6e63;
+            --accent-green: #2e7d32;
+            --bg-cream: #faf8f5;
+            --white: #ffffff;
+            --text-dark: #2d2d2d;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media(min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--primary-brown);
+        }
+
+        .card.destaque {
+            border-top-color: var(--accent-green);
+        }
+
+        h2 {
+            color: var(--primary-brown);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--light-brown);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-brown);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button.btn-verde {
+            background-color: var(--accent-green);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+            border-left: 5px solid var(--primary-brown);
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .result-box.verde {
+            background-color: #e8f5e9;
+            border-left-color: var(--accent-green);
+        }
+
+        .info-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .info-section h3 {
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .info-section ul {
+            list-style-position: inside;
+            padding-left: 5px;
+        }
+
+        .info-section li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gestor Pecuário Iniciante</h1>
+        <p>Planeje seu início na pecuária: calcule a capacidade do seu pasto e estime o investimento necessário.</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div class="card">
+                <h2>📊 1. Capacidade do Pasto</h2>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Descubra quantos animais sua propriedade aguenta sem degradar a terra (Média em U.A - Unidade Animal).</p>
+                
+                <form id="pastoForm" onsubmit="calcularPasto(event)">
+                    <div class="form-group">
+                        <label for="hectares">Tamanho do Pasto (em Hectares):</label>
+                        <input type="number" id="hectares" min="1" placeholder="Ex: 10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualidade">Qualidade/Manejo do Pasto:</label>
+                        <select id="qualidade" required>
+                            <option value="0.8">Pasto Fraco / Degradado (0.8 UA/ha)</option>
+                            <option value="1.2" selected>Pasto Médio / Rotacionado Simples (1.2 UA/ha)</option>
+                            <option value="2.5">Pasto Ótimo / Rotacionado Adubado (2.5 UA/ha)</option>
+                        </select>
+                    </div>
+                    <button type="submit">Calcular Lotação</button>
+                </form>
+
+                <div id="resPasto" class="result-box">
+                    <strong>Resultado:</strong>
+                    <p id="txtPasto"></p>
+                </div>
+            </div>
+
+            <div class="card destaque">
+                <h2>💰 2. Investimento Inicial</h2>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Estime o valor necessário para comprar os animais e manter a estrutura básica de saúde e alimentação.</p>
+                
+                <form id="investForm" onsubmit="calcularInvestimento(event)">
+                    <div class="form-group">
+                        <label for="qtdAnimais">Quantidade de Animais que deseja:</label>
+                        <input type="number" id="qtdAnimais" min="1" placeholder="Ex: 15" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="precoBezerro">Preço Médio por Animal/Bezerro (R$):</label>
+                        <input type="number" id="precoBezerro" min="1" value="2500" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custoManejo">Custo de Manejo Anual por Cabeça (Vacina/Sal) (R$):</label>
+                        <input type="number" id="custoManejo" min="1" value="400" required>
+                    </div>
+                    <button type="submit" class="btn-verde">Simular Investimento</button>
+                </form>
+
+                <div id="resInvest" class="result-box verde">
+                    <strong>Estimativa de Capital:</strong>
+                    <p id="txtInvest"></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-section">
+            <h3>💡 Guia do Iniciante: Como começar certo?</h3>
+            <ul>
+                <li><strong>Não comece na capacidade máxima:</strong> Se o cálculo deu 15 bois, comece com 10. É melhor sobrar capim do que faltar e ver o gado emagrecer.</li>
+                <li><strong>O que é U.A.?</strong> Significa <em>Unidade Animal</em>, que equivale a um animal de 450 kg. Bezerros e garrotes pesam menos, então cabe um número maior de cabeças do que o resultado bruto.</li>
+                <li><strong>Reserva de Emergência:</strong> Guarde sempre de 15% a 20% do capital para cercas quebradas, remédios urgentes ou suplementação na seca.</li>
+                <li><strong>Água é tudo:</strong> O gado consome de 40 a 50 litros de água por dia. Certifique-se de que os piquetes tenham acesso a água limpa.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Início Pecuário - Planejamento Inteligente para o Produtor.</p>
+    </footer>
+
+    <script>
+        function calcularPasto(event) {
+            event.preventDefault();
+            const hectares = parseFloat(document.getElementById('hectares').value);
+            const qualidade = parseFloat(document.getElementById('qualidade').value);
+            
+            const totalUA = hectares * qualidade;
+            // Estimativa de cabeças de gado jovem (garrotes/bezerros que valem aprox 0.65 UA)
+            const totalCabecasJovens = Math.floor(totalUA / 0.65);
+
+            const txt = document.getElementById('txtPasto');
+            txt.innerHTML = `Seu pasto suporta cerca de <strong>${Math.floor(totalUA)} U.A.</strong> (Animais adultos de 450kg).<br><br>Se você for começar com <strong>bezerros/garrotes</strong>, você pode colocar aproximadamente <strong>${totalCabecasJovens} cabeças</strong> com segurança neste espaço.`;
+            
+            document.getElementById('resPasto').style.display = 'block';
+        }
+
+        function calcularInvestimento(event) {
+            event.preventDefault();
+            const qtd = parseInt(document.getElementById('qtdAnimais').value);
+            const preco = parseFloat(document.getElementById('precoBezerro').value);
+            const custo = parseFloat(document.getElementById('custoManejo').value);
+
+            const custoAnimais = qtd * preco;
+            const custoCuidado = qtd * custo;
+            const total = custoAnimais + custoCuidado;
+
+            const txt = document.getElementById('txtInvest');
+            txt.innerHTML = `
+                • Compra dos Animais: <strong>R$ ${custoAnimais.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong><br>
+                • Custo de Manejo (Vacinas/Sal): <strong>R$ ${custoCuidado.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong><br>
+                -----------------------------------<br>
+                💰 <strong>Total Recomendado: R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>
+            `;
+
+            document.getElementById('resInvest').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
